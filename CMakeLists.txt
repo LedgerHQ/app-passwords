@@ -19,7 +19,7 @@
 cmake_minimum_required(VERSION ${LEDGER_CMAKE_MINIMUM_VERSION})
 
 # Application version
-project(app-passwords VERSION 1.5.1 LANGUAGES C)
+project(app-passwords VERSION 1.5.2 LANGUAGES C)
 
 # Test-only APDU, and no USB HID keyboard (tests only)
 option(TESTING "Build the test-only APDU, without the USB HID keyboard (tests only)" OFF)
