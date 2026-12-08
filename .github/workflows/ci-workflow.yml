@@ -32,7 +32,7 @@ jobs:
       # device seed and returns it over APDU with no confirmation. The functional tests need
       # it -- it is the only way to assert the derivation from the host -- but the binary must
       # never be mistaken for one you can install, hence the artifact name.
-      flags: "use_test"
+      use_case: "use_test"
       upload_app_binaries_artifact: test_app_binaries
       artifact_retention_days: 1
 

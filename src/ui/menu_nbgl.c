@@ -147,7 +147,9 @@ static const char *const availableLengthNames[LENGTH_OPTIONS_NB] = {
 // App info
 #define SETTING_INFO_NB 3
 static const char* const INFO_TYPES[SETTING_INFO_NB] = {"Version", "Developer", "Copyright"};
-static const char* const INFO_CONTENTS[SETTING_INFO_NB] = {APPVERSION, "Ledger", "Ledger (c) 2026"};
+static const char* const INFO_CONTENTS[SETTING_INFO_NB] = {APPVERSION,
+                                                          APP_METADATA_AUTHOR,
+                                                          APP_METADATA_COPYRIGHT};
 static const nbgl_contentInfoList_t infoList = {
     .nbInfos = SETTING_INFO_NB,
     .infoTypes = INFO_TYPES,
