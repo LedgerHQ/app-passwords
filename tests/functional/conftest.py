@@ -45,8 +45,8 @@ def navigator(custom_backend, device, golden_run):
 
 @pytest.fixture(name="app_version")
 def app_version_fixture() -> tuple[int, int, int]:
-    with open(Path(__file__).parent.parent.parent / "Makefile", encoding="utf-8") as f:
-        parsed = {}
-        for m in re.findall(r"^APPVERSION_(\w)\s*=\s*(\d*)$", f.read(), re.MULTILINE):
-            parsed[m[0]] = int(m[1])
-    return (parsed["M"], parsed["N"], parsed["P"])
+    cmakelists = (Path(__file__).parent.parent.parent / "CMakeLists.txt").read_text(encoding="utf-8")
+    info = re.search(r"^project\(\S+\s+VERSION\s+(\d+)\.(\d+)\.(\d+)", cmakelists, re.MULTILINE)
+    assert info, "project() VERSION not found in CMakeLists.txt"
+    major, minor, patch = (int(v) for v in info.groups())
+    return (major, minor, patch)
