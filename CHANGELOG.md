@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The application is built with CMake and the SDK presets.
 - The settings show "(c) 2026 Ledger SAS" as the copyright.
+- The author and the copyright holder are set by the `ledger_app()` `AUTHOR` and `COPYRIGHT` arguments; the copyright year is the year of the last commit.
 
 ## [1.5.1] - 2026-11-26
 

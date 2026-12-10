@@ -38,6 +38,10 @@ ledger_app(
     # Application name
     NAME        "Passwords"
 
+    # Settings "Developer" line, and copyright holder ("(c) <year>" is prepended)
+    AUTHOR      "Ledger"
+    COPYRIGHT   "Ledger SAS"
+
     # Application variants
     VARIANT_PARAM NONE
     VARIANTS      pwmgr
