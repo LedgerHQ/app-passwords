@@ -3,6 +3,11 @@ build_directory="."
 devices = ["nanos+", "nanox", "stax", "flex", "apex_p"]
 sdk = "c"
 
+[metadata]
+contact = "support@ledger.com"
+support_url = "https://support.ledger.com"
+compatible_wallets = ["Ledger Wallet"]
+
 [tests]
 unit_directory = "./tests/unit"
 pytest_directory = "./tests/functional"

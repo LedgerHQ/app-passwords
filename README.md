@@ -97,45 +97,37 @@ so you don't have to hide your backup like you did with your recovery phrase. Se
 
 ## Tests
 
+### Build
+
+From the [ledger-app-builder](https://github.com/LedgerHQ/ledger-app-builder) Docker image, at the app root:
+
+```bash
+cmake --preset nanox            # configure, optionally with -DDEBUG=1 for PRINTF
+cmake --build --preset nanox    # build into build/nanox/bin/
+```
+
+The device is selected by the preset name, one of `nanox`, `nanos2`, `stax`, `flex` and `apex_p`.
+
 ### Unit
 
-#### Prerequisite
-
-Be sure to have installed:
-
-- CMake >= 3.10
-- CMocka >= 1.1.5
-
-and for code coverage generation:
-
-- lcov >= 1.14
-
-#### Overview
-
-Unit tests are in `C` and uses `cmake` to build and `cmocka` as a library.
-You will then need to compile the tests:
+Unit tests are written in `C` with the SDK unit-test framework. From the app root:
 
 ```bash
-(cd tests/unit/ && \
- rm -rf build/ && \
- cmake -B build -H. && \
- make -C build)
+cmake --preset unit-tests
+cmake --build --preset unit-tests
+ctest --preset unit-tests --output-on-failure
 ```
 
-You can then run the tests:
-
-```bash
-(cd tests/unit/ && \
- CTEST_OUTPUT_ON_FAILURE=1 make -C build test)
-```
+See [tests/unit/README.md](tests/unit/README.md) for the prerequisites and the code coverage.
 
 ### Functional
 
 Functional tests are written with Pytest.
-Before running them, you first need to compile the application with env variables `TESTING=1` and `POPULATE=1`:
+Before running them, you first need to compile the application with the options `TESTING=1` and `POPULATE=1`:
 
 ```bash
-make all TESTING=1 POPULATE=1
+cmake --preset nanox --fresh -DTESTING=1 -DPOPULATE=1
+cmake --build --preset nanox
 ```
 
 `POPULATE=1` creates the three passwords the functional tests expect, on the first start.
@@ -145,13 +137,13 @@ shown without slices, and `POPULATE=3` creates 45 of them, split into three slic
 Then you can execute tests on speculos with:
 
 ```bash
-pytest tests/functional
+pytest tests/functional --device nanox
 ```
 
 To run tests on a real device, load the app on it:
 
 ```bash
-make load TESTING=1 POPULATE=1
+cmake --build --preset nanox --target load
 ```
 
 Then open the app on your device and run:
