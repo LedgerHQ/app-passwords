@@ -8,6 +8,15 @@ The Passwords application for Ledger Device is available for download on
 This application demonstrates a Password Manager implemented with no support from the host.
 The passwords are typed from the device interacting as a keyboard to the connected computer / phone.
 
+> [!CAUTION]
+> **⚠️ Risk of losing access to your passwords on App or OS update.**
+>
+> The list of password nicknames stored on the device is erased whenever the App is reinstalled,
+> which happens during any App update and during any firmware update, and it is **not restored automatically**.
+> Without that list, you cannot get your passwords back, even with your recovery phrase.
+> Save a backup with the [backup tool](https://passwords.ledger.com) **before every update**,
+> and see [Known limitations](#known-limitations) before relying on the App.
+
 ## Usage
 
 To create a password:
@@ -47,19 +56,29 @@ settings later does not change existing passwords.
 
 ## Backup
 
-As passwords are deterministically derived, it's not a problem if you lose your device,
-as long as you remember the password nicknames and you still have your device recovery phrase
-to set up again the Passwords app on a new device.
+The passwords themselves are never stored: each one is derived from your device recovery phrase and
+the nickname of its entry. To get a password back, you therefore need **both**:
 
-Same applies when updating the device firmware or the application itself: the list of password nicknames
-is erased and won't be restored automatically, so make sure to save a backup using [this tool](https://passwords.ledger.com).
+- your [24-words recovery phrase](https://www.ledger.com/academy/crypto/what-is-a-recovery-phrase),
+  to set up again the Passwords app on a new device,
+- the list of your password nicknames, spelled exactly as when the entries were created.
+
+The list of nicknames lives only on the device. It is erased when:
+
+- the application is updated,
+- the device firmware is updated, since the application is reinstalled as part of the update,
+- the application is deleted and installed again.
+
+It is not restored automatically. **Save a backup with [this tool](https://passwords.ledger.com)
+before each of these operations**, and again after adding passwords.
+If you lose your device, the backup and your recovery phrase are enough to restore everything on a new one.
 
 A backup made with any version of the app restores on version 1.4.0 and later with the same passwords.
 A backup holding passwords created with version 1.4.0 or later restores only on version 1.4.0 or later.
 
 These nicknames are not confidential (meaning, someone who finds them will not be able to retrieve your passwords
-without your [24-words recovery phrase](https://www.ledger.com/academy/crypto/what-is-a-recovery-phrase)),
-so you don't have to hide your backup like you did with your recovery phrase. Sending it to yourself by e-mail is fine.
+without your recovery phrase), so you don't have to hide your backup like you did with your recovery phrase.
+Sending it to yourself by e-mail is fine.
 
 ## Password generation mechanism
 
@@ -152,8 +171,38 @@ Then open the app on your device and run:
 pytest --hid
 ```
 
+## Known limitations
+
+### Nicknames are wiped on App or OS update
+
+> [!CAUTION]
+> **⚠️ The list of nicknames is erased on every App or OS update, and is not restored automatically.**
+>
+> The App keeps the list of password nicknames, and the settings recorded with each entry, in its own
+> non-volatile memory. They are **erased** whenever the App is reinstalled: on an App update, and on a
+> firmware update.
+>
+> The passwords are not lost as such, since they can be derived again, but only from
+> **the same recovery phrase** and **the exact same nickname**. A forgotten or misspelled nickname gives
+> a different password, with no error. Concretely:
+>
+> - save a backup with the [backup tool](https://passwords.ledger.com) before every App or OS update,
+> - keep your recovery phrase safe: the backup alone does not give access to your passwords,
+> - do not rely on the device as the only place where the list of nicknames exists.
+
+### Other limitations
+
+- A backup holding passwords created with version 1.4.0 or later cannot be restored on an older version.
+- A nickname must use printable ASCII only and stay under 20 characters, so that it can be typed on the
+  device. A nickname that cannot be retyped on the device is a password that cannot be recovered.
+- The characters typed on the computer depend on the keyboard layout configured in the settings. The
+  password shown on the device ("Show a password") is always the reference.
+
 ## Credits
 
 This application uses
 
-- MBED TLS AES DRBG implementation [source-code](https://tls.mbed.org/ctr-drbg-source-code)
+- the CTR-DRBG implementation of [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (Apache-2.0),
+  in [src/ctr_drbg.c](src/ctr_drbg.c)
+- the constant-time AES implementation [ctaes](https://github.com/bitcoin-core/ctaes) by Pieter Wuille (MIT),
+  in [src/ctaes/](src/ctaes/)
